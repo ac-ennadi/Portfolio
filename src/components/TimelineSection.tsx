@@ -2,7 +2,7 @@ import { timeline } from "@/data/portfolioData";
 
 export default function TimelineSection() {
   return (
-    <section className="section" id="experience">
+    <section className="section glass-section" id="experience">
       <div className="section-heading">
         <p className="eyebrow">Experience</p>
         <h2>Where I’ve Worked & Studied</h2>

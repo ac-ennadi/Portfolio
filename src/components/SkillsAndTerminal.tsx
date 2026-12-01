@@ -30,7 +30,7 @@ const creative = [
 
 export default function SkillsAndTerminal() {
   return (
-    <section className="section" id="capabilities">
+    <section className="section glass-section" id="capabilities">
       <div className="section-heading">
         <p className="eyebrow">Skills</p>
         <h2>Technical & Creative Skills</h2>

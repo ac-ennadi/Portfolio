@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -11,6 +11,7 @@ function openPalette() {
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
+  const [portraitFailed, setPortraitFailed] = useState(false);
 
   useGSAP(
     () => {
@@ -49,13 +50,21 @@ export default function Hero() {
 
       <div className="portrait-wrap hero-enter">
         <div className="portrait-image">
-          <Image
-            src="/images/achraf-portrait.png"
-            alt="Achraf Ennadiri"
-            fill
-            priority
-            sizes="(max-width: 760px) 90vw, 42vw"
-          />
+          {portraitFailed ? (
+            <div className="portrait-fallback" aria-hidden="true">
+              <span>AE</span>
+              <small>Systems · Visuals</small>
+            </div>
+          ) : (
+            <Image
+              src="/images/achraf-portrait.png"
+              alt="Achraf Ennadiri"
+              fill
+              priority
+              sizes="(max-width: 760px) 90vw, 42vw"
+              onError={() => setPortraitFailed(true)}
+            />
+          )}
         </div>
       </div>
     </section>

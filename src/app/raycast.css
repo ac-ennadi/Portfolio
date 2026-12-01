@@ -6,18 +6,24 @@
 :root {
   /* Colors */
   --color-void-black: #050607;
-  --color-ink: #090a0c;
-  --color-obsidian: #121316;
-  --color-graphite: #1a1b1e;
-  --color-smoke: #8a8d94;
-  --color-ash: #b6b8bf;
+  --color-ink: #0e1015;
+  --color-obsidian: #171923;
+  --color-graphite: #222530;
+  --color-smoke: #9da3b1;
+  --color-ash: #c1c6d2;
   --color-mist: #f2f3f5;
   --color-iron: #3f4042;
   --color-slate: #2a2b2e;
   --color-pure-white: #ffffff;
   --color-coral-pulse: #ff6363;
-  --color-border: #28292c;
-  --color-border-subtle: #1c1d20;
+  --accent-cyan: #70ddff;
+  --accent-violet: #b8a0ff;
+  --accent-coral: #ff8294;
+  --accent-amber: #ffc36e;
+  --accent-mint: #68e4bd;
+  --glass-border: rgba(255, 255, 255, 0.17);
+  --color-border: #30333f;
+  --color-border-subtle: #252833;
 
   /* Typography */
   --font-inter: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -102,7 +108,7 @@ main,
 }
 
 ::selection {
-  background: rgba(255, 99, 99, 0.22);
+  background: rgba(112, 221, 255, 0.3);
   color: #ffffff;
 }
 
@@ -149,35 +155,46 @@ button, input, textarea {
   justify-content: center;
   gap: 8px;
   padding: 10px 18px;
-  border-radius: var(--radius-buttons);
+  border-radius: 999px;
   font-family: var(--font-inter);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid transparent;
+  border: 1px solid var(--glass-border);
   outline: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.17) inset, 0 6px 18px rgba(0, 0, 0, 0.18);
+  -webkit-backdrop-filter: blur(16px) saturate(155%);
+  backdrop-filter: blur(16px) saturate(155%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
 }
 
 /* Primary Action Button (Tactile High-Contrast Obsidian Keycap) */
 .button-primary {
-  background: linear-gradient(180deg, #282a31 0%, #1a1b20 100%);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, 0 2px 8px rgba(0, 0, 0, 0.5);
-  font-weight: 500;
+  background: linear-gradient(135deg, rgba(112, 221, 255, 0.96), rgba(184, 160, 255, 0.94));
+  color: #101323;
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.58) inset, 0 6px 22px rgba(93, 160, 255, 0.22);
+  font-weight: 650;
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
 
 .button-primary:hover {
-  background: linear-gradient(180deg, #32353e 0%, #22242a 100%);
-  border-color: rgba(255, 255, 255, 0.35);
-  color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: rgba(255, 255, 255, 0.18) 0px 1px 0px 0px inset, 0 4px 16px rgba(0, 0, 0, 0.6);
+  background: linear-gradient(135deg, #95e8ff, #c8b7ff);
+  border-color: rgba(255, 255, 255, 0.72);
+  color: #101323;
+  transform: translateY(-2px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.72) inset, 0 9px 28px rgba(93, 160, 255, 0.32);
 }
 
 .button-primary span {
-  color: var(--color-coral-pulse);
+  color: #4d4b83;
   transition: transform 0.18s ease;
 }
 
@@ -218,14 +235,16 @@ button, input, textarea {
 
 /* Ghost / Quiet Button */
 .button-quiet {
-  background-color: rgba(255, 255, 255, 0.02);
-  color: var(--color-ash);
-  border: 1px solid var(--color-border);
-  box-shadow: rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
+  color: var(--color-mist);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.16) inset, 0 4px 12px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
 }
 
 .button-quiet:hover {
-  background-color: rgba(255, 255, 255, 0.06);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.07));
   color: var(--color-pure-white);
   border-color: #3f4042;
   transform: translateY(-1px);
@@ -324,6 +343,8 @@ button, input, textarea {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.14) inset,
     0 2px 8px rgba(0, 0, 0, 0.22);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
 }
 
 .menu-toggle {
@@ -335,6 +356,9 @@ button, input, textarea {
   padding: 7px 13px;
   font-size: 12px;
   cursor: pointer;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.16) inset;
+  -webkit-backdrop-filter: blur(16px) saturate(155%);
+  backdrop-filter: blur(16px) saturate(155%);
 }
 
 /* ==========================================================================
@@ -366,6 +390,25 @@ button, input, textarea {
 
 .hero-kicker {
   margin-bottom: 16px;
+  color: var(--accent-cyan);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 15px rgba(112, 221, 255, 0.78);
+  animation: signal-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes signal-pulse {
+  50% { opacity: 0.58; box-shadow: 0 0 7px rgba(112, 221, 255, 0.5); }
 }
 
 .hero h1 {
@@ -379,7 +422,11 @@ button, input, textarea {
 
 .hero h1 em {
   font-style: normal;
-  color: var(--color-ash);
+  color: var(--accent-cyan);
+  background: linear-gradient(100deg, var(--accent-cyan) 4%, var(--accent-violet) 58%, var(--accent-coral));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .hero-sub {
@@ -403,7 +450,7 @@ button, input, textarea {
 
 .hero-foot {
   margin-top: 36px;
-  color: var(--color-smoke);
+  color: var(--accent-amber);
 }
 
 /* Clean, unpretentious portrait card */
@@ -411,8 +458,9 @@ button, input, textarea {
   position: relative;
   border-radius: var(--radius-cards);
   overflow: hidden;
-  background: var(--color-ink);
-  box-shadow: var(--shadow-key);
+  background: linear-gradient(145deg, rgba(112, 221, 255, 0.38), rgba(184, 160, 255, 0.24) 45%, rgba(255, 130, 148, 0.18));
+  box-shadow: 0 20px 64px rgba(72, 116, 212, 0.18), var(--shadow-key);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   max-width: 380px;
   justify-self: end;
 }
@@ -420,7 +468,7 @@ button, input, textarea {
 .portrait-image {
   position: relative;
   aspect-ratio: 4 / 4.6;
-  background: var(--color-ink);
+  background: radial-gradient(ellipse at 72% 23%, rgba(112, 221, 255, 0.24), transparent 42%), radial-gradient(ellipse at 18% 80%, rgba(184, 160, 255, 0.2), transparent 46%), var(--color-ink);
 }
 
 .portrait-image img {
@@ -428,11 +476,83 @@ button, input, textarea {
   object-position: center 30%;
 }
 
+.portrait-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 72% 26%, rgba(112, 221, 255, 0.38), transparent 38%), radial-gradient(ellipse at 23% 72%, rgba(184, 160, 255, 0.34), transparent 43%), linear-gradient(145deg, #17233b, #191628 64%, #111318);
+}
+
+.portrait-fallback::before,
+.portrait-fallback::after {
+  content: "";
+  position: absolute;
+  width: 64%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  box-shadow: 0 0 60px rgba(112, 221, 255, 0.12), 0 0 0 18px rgba(255, 255, 255, 0.025);
+}
+
+.portrait-fallback::after {
+  width: 82%;
+  border-color: rgba(184, 160, 255, 0.2);
+  transform: rotate(-30deg) scaleY(0.35);
+}
+
+.portrait-fallback span,
+.portrait-fallback small {
+  position: relative;
+  z-index: 1;
+}
+
+.portrait-fallback span {
+  color: #e8e5ff;
+  font-size: clamp(64px, 9vw, 112px);
+  font-weight: 350;
+  letter-spacing: -0.1em;
+  text-shadow: 0 0 34px rgba(112, 221, 255, 0.26);
+}
+
+.portrait-fallback small {
+  color: #d2d7ef;
+  font-family: var(--font-geistmono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 /* ==========================================================================
    Section Headings & Filter Controls
    ========================================================================== */
 .section-heading {
   margin-bottom: 32px;
+}
+
+.section#work { --section-accent: var(--accent-cyan); }
+.section#capabilities { --section-accent: var(--accent-violet); }
+.section#experience { --section-accent: var(--accent-amber); }
+.section#contact { --section-accent: var(--accent-coral); }
+
+.section > .section-heading .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--section-accent, var(--accent-cyan));
+}
+
+.section > .section-heading .eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor;
 }
 
 .section-heading h2 {
@@ -458,25 +578,31 @@ button, input, textarea {
 
 .filter {
   padding: 6px 12px;
-  border-radius: var(--radius-buttons);
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--color-ash);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.025));
+  border: 1px solid var(--glass-border);
+  color: var(--color-mist);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.13) inset;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .filter:hover {
   color: var(--color-pure-white);
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .filter.active {
-  background: var(--color-graphite);
-  border-color: var(--color-border);
-  color: var(--color-pure-white);
-  box-shadow: rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset;
+  background: linear-gradient(115deg, rgba(112, 221, 255, 0.22), rgba(184, 160, 255, 0.2));
+  border-color: rgba(164, 209, 255, 0.5);
+  color: #f4f7ff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset, 0 0 20px rgba(112, 180, 255, 0.12);
 }
 
 /* ==========================================================================
@@ -493,18 +619,20 @@ button, input, textarea {
   position: relative;
   text-align: left;
   border-radius: var(--radius-cards);
-  background: var(--color-ink);
-  box-shadow: var(--shadow-key);
+  background: linear-gradient(155deg, rgba(27, 30, 38, 0.84), rgba(12, 13, 17, 0.8));
+  box-shadow: var(--shadow-key), 0 12px 32px rgba(0, 0, 0, 0.15);
   padding: 20px;
-  border: 1px solid transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  backdrop-filter: blur(20px) saturate(145%);
 }
 
 .project-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-key-hover);
-  border-color: #38393d;
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-key-hover), 0 18px 42px rgba(34, 83, 120, 0.2);
+  border-color: rgba(112, 221, 255, 0.34);
 }
 
 .thumb {
@@ -519,7 +647,26 @@ button, input, textarea {
   flex-direction: column;
   justify-content: flex-end;
   padding: 14px;
+  isolation: isolate;
 }
+
+.thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 76% 18%, rgba(112, 221, 255, 0.46), transparent 43%),
+    radial-gradient(ellipse at 16% 88%, rgba(184, 160, 255, 0.42), transparent 48%),
+    linear-gradient(135deg, #111a30, #171323 58%, #111317);
+  transition: filter 0.3s ease, transform 0.45s ease;
+}
+
+.project-card:hover .thumb::before { transform: scale(1.08); filter: saturate(1.3); }
+.thumb-cub3d::before { background: radial-gradient(ellipse at 75% 28%, rgba(255, 195, 110, 0.55), transparent 42%), linear-gradient(140deg, #11263b, #12203b 54%, #27172e); }
+.thumb-minishell::before { background: radial-gradient(ellipse at 78% 22%, rgba(104, 228, 189, 0.42), transparent 44%), linear-gradient(140deg, #102b2b, #12252d 50%, #151b30); }
+.thumb-rowatch::before { background: radial-gradient(ellipse at 74% 25%, rgba(184, 160, 255, 0.54), transparent 45%), linear-gradient(140deg, #21173b, #1b1c38 56%, #14283c); }
+.thumb-curio::before { background: radial-gradient(ellipse at 78% 18%, rgba(255, 195, 110, 0.54), transparent 41%), linear-gradient(145deg, #302018, #291829 58%, #161a2a); }
+.thumb-reels::before { background: radial-gradient(ellipse at 77% 22%, rgba(255, 130, 148, 0.58), transparent 44%), linear-gradient(140deg, #36172b, #2c1c39 58%, #171a30); }
 
 .thumb.has-image {
   padding: 0;
@@ -534,18 +681,22 @@ button, input, textarea {
   font-size: 17px;
   font-weight: 500;
   color: var(--color-pure-white);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.76);
+  z-index: 1;
 }
 
 .thumb-project-note {
   font-size: 12px;
   color: var(--color-ash);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  z-index: 1;
 }
 
 .project-meta {
   display: flex;
   justify-content: space-between;
   margin-top: 14px;
-  color: var(--color-smoke);
+  color: var(--accent-cyan);
 }
 
 .project-card h3 {
@@ -581,10 +732,12 @@ button, input, textarea {
   display: inline-flex;
   align-items: center;
   padding: 2px 7px;
-  background: var(--color-graphite);
-  color: var(--color-ash);
+  background: rgba(255, 255, 255, 0.07);
+  color: #d9e2f3;
   border-radius: var(--radius-badges);
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   font-family: var(--font-geistmono);
   font-size: 10px;
 }
@@ -600,6 +753,13 @@ button, input, textarea {
 
 .skill-card {
   cursor: default;
+}
+
+.skill-card:hover,
+.timeline-item:hover {
+  border-color: rgba(184, 160, 255, 0.28);
+  box-shadow: var(--shadow-key-hover), 0 14px 38px rgba(102, 80, 173, 0.12);
+  transform: translateY(-2px);
 }
 
 .skill-card h3 {
@@ -623,7 +783,7 @@ button, input, textarea {
   font-family: var(--font-geistmono);
   font-size: 10px;
   letter-spacing: 0.5px;
-  color: var(--color-smoke);
+  color: var(--accent-violet);
 }
 
 .skill-list {
@@ -660,14 +820,18 @@ button, input, textarea {
   gap: 20px;
   padding: 20px;
   border-radius: var(--radius-cards);
-  background: var(--color-ink);
+  background: linear-gradient(145deg, rgba(27, 30, 38, 0.92), rgba(12, 13, 17, 0.88));
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: var(--shadow-key);
   align-items: baseline;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
 }
 
 .timeline-period {
   margin: 0;
-  color: var(--color-smoke);
+  color: var(--accent-amber);
 }
 
 .timeline-content h3 {
@@ -711,7 +875,7 @@ button, input, textarea {
   font-size: 11px;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: #b5b7bd;
+  color: var(--accent-coral);
   font-weight: 500;
 }
 
@@ -724,13 +888,16 @@ button, input, textarea {
 .scope {
   padding: 8px 14px;
   border-radius: var(--radius-buttons);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #c8cbd0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
+  border: 1px solid var(--glass-border);
+  color: #e4e8f1;
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
 }
 
 .scope:hover {
@@ -740,10 +907,10 @@ button, input, textarea {
 }
 
 .scope.active {
-  background: rgba(255, 99, 99, 0.1);
+  background: linear-gradient(120deg, rgba(255, 130, 148, 0.2), rgba(184, 160, 255, 0.16));
   color: #ffffff;
-  border-color: var(--color-coral-pulse);
-  box-shadow: 0 0 12px rgba(255, 99, 99, 0.15);
+  border-color: rgba(255, 130, 148, 0.58);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset, 0 0 18px rgba(255, 130, 148, 0.16);
 }
 
 .input-row {
@@ -768,14 +935,16 @@ button, input, textarea {
   width: 100%;
   padding: 12px 14px;
   border-radius: var(--radius-inputs);
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.035));
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #ffffff;
   font-family: var(--font-inter);
   font-size: 14px;
   outline: none;
   box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 3px 0px inset, rgba(255, 255, 255, 0.03) 0px 1px 0px 0px;
   transition: border-color 0.18s ease, background 0.18s ease;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
 }
 
 .contact-form input::placeholder,
@@ -785,8 +954,9 @@ button, input, textarea {
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-  border-color: rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(112, 221, 255, 0.78);
+  background: rgba(255, 255, 255, 0.095);
+  box-shadow: 0 0 0 3px rgba(112, 221, 255, 0.12), 0 1px 0 rgba(255, 255, 255, 0.16) inset;
 }
 
 .contact-aside {
@@ -798,8 +968,8 @@ button, input, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.035));
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-cards);
   box-shadow: var(--shadow-key);
   padding: 15px 18px;
@@ -807,6 +977,8 @@ button, input, textarea {
   font-size: 14px;
   cursor: pointer;
   transition: border-color 0.18s ease, background 0.18s ease;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
 }
 
 .email-copy:hover {
@@ -822,7 +994,7 @@ button, input, textarea {
 .email-copy span:last-child {
   font-family: var(--font-geistmono);
   font-size: 11px;
-  color: #a8aab0;
+  color: var(--accent-cyan);
 }
 
 .social-list {
@@ -872,8 +1044,11 @@ button, input, textarea {
 .command-palette {
   width: min(560px, 100%);
   border-radius: var(--radius-cards);
-  background: var(--color-ink);
-  box-shadow: 0 0 0 1px var(--color-border), 0 20px 60px rgba(0, 0, 0, 0.8);
+  background: linear-gradient(150deg, rgba(27, 30, 38, 0.96), rgba(10, 11, 15, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04) inset, 0 24px 72px rgba(0, 0, 0, 0.72);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  backdrop-filter: blur(26px) saturate(145%);
   overflow: hidden;
 }
 
@@ -940,11 +1115,18 @@ button, input, textarea {
   cursor: pointer;
   transition: background 0.12s ease;
   position: relative;
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
+}
+
+.palette-row:hover:not(.selected) {
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .palette-row.selected {
-  background: var(--color-obsidian);
+  background: linear-gradient(105deg, rgba(112, 221, 255, 0.16), rgba(184, 160, 255, 0.12));
   color: var(--color-pure-white);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1) inset;
 }
 
 .palette-row.selected::before {
@@ -1042,10 +1224,12 @@ button, input, textarea {
   max-height: 85vh;
   overflow-y: auto;
   border-radius: var(--radius-cards);
-  background: var(--color-ink);
-  border: 1px solid var(--color-border);
+  background: linear-gradient(150deg, rgba(27, 30, 38, 0.97), rgba(10, 11, 15, 0.97));
+  border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8);
   padding: 32px;
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  backdrop-filter: blur(28px) saturate(145%);
 }
 
 .modal-close {
@@ -1057,10 +1241,12 @@ button, input, textarea {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1px solid var(--color-border);
-  background: var(--color-obsidian);
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.035));
   color: var(--color-ash);
   cursor: pointer;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
   font-size: 16px;
   line-height: 1;
 }
@@ -1130,7 +1316,7 @@ button, input, textarea {
 }
 
 .footer-pipe {
-  color: var(--color-slate);
+  color: var(--accent-violet);
 }
 
 /* ==========================================================================
@@ -1214,9 +1400,30 @@ button, input, textarea {
 
 @media (prefers-reduced-transparency: reduce) {
   .nav-wrap,
-  .nav-links {
-    background: rgba(17, 18, 21, 0.97);
+  .nav-cta,
+  .nav-links,
+  .button,
+  .filter,
+  .scope,
+  .menu-toggle,
+  .project-card,
+  .skill-card,
+  .timeline-item,
+  .command-palette,
+  .project-modal,
+  .email-copy,
+  .contact-form input,
+  .contact-form textarea,
+  .modal-close {
+    background: #17181d;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+
+  .nav-wrap::before { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-kicker::before { animation: none; }
+  .project-card, .skill-card, .timeline-item, .thumb::before { transition: none; }
 }
